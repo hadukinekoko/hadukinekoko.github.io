@@ -1,0 +1,26 @@
+/* Selected works */
+#selected-works,#manga,#contact{scroll-margin-top:92px}
+.pf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pf-actions .button,.pf-read{min-height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.pf-actions .pf-primary{background:var(--ink);color:#fff}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:start}
+.pf-card{min-width:0;background:#fff;border:1px solid var(--line)}
+.pf-cover{display:block;width:100%;height:auto;aspect-ratio:640/850;object-fit:contain;background:#f3f0eb}
+.pf-manga{padding:18px}
+.pf-copy{padding:clamp(14px,2vw,24px)}
+.pf-copy h3{font-size:clamp(18px,1.75vw,24px);margin:.45em 0 .3em;line-height:1.5}
+.pf-copy p{font-size:15px;margin:0 0 14px}
+.pf-label{font-size:13px;display:inline-block;padding:2px 8px;border:1px solid var(--line)}
+.pf-label-commission{background:#45423d;color:white;border-color:#45423d}
+.pf-detail summary{cursor:pointer;min-height:46px;padding:9px 10px;border:1px solid var(--line);font-size:15px}
+.pf-detail[open] summary{margin-bottom:12px}
+.pf-options,.pf-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pf-options button{font:inherit;font-size:14px;min-height:44px;padding:4px;border:1px solid var(--line);background:white;color:var(--ink);cursor:pointer}
+.pf-options button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.pf-compare{margin-top:10px}
+.pf-compare figure{margin:0;min-width:0}
+.pf-compare img{display:block;width:100%;height:auto;background:#f3f0eb}
+.pf-compare figcaption{text-align:center;font-size:13px}
+.pf-card :focus-visible,.pf-actions :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:759px){.pf-grid{grid-template-columns:minmax(0,1fr);gap:20px}.pf-cover{max-height:none}.pf-actions{align-items:stretch}.pf-actions .button{width:100%}.pf-card .pf-copy{padding:18px}#selected-works,#manga,#contact{scroll-margin-top:105px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

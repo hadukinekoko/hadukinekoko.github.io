@@ -10,7 +10,7 @@
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div><div class="eyebrow">CCFOLIA · ANIMATED MATERIAL MAKER</div><h1>ココフォリア APNG工房</h1><p class="lead">シーンにひとさじの動きを。演出を選び、色を決めて、APNGをその場で生成できます。</p></div><div class="pill"><span id="totalCount">569</span>種類のオリジナル演出</div></header>
+<header class="top"><div><div class="eyebrow">CCFOLIA · ANIMATED MATERIAL MAKER</div><h1>ココフォリア APNG工房</h1><p class="lead">シーンにひとさじの動きを。演出を選び、色を決めて、APNGをその場で生成できます。</p></div><div class="pill"><span id="totalCount">569</span>種類のオリジナル演出</div></header><nav aria-label="工房メニュー" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0"><a style="color:#dbd6ff;font-weight:700" href="board.html">盤面エディター（画像・演出を重ねる）</a><a style="color:#a8e4d8" href="updates.html">更新内容のお知らせ</a></nav>
 <div class="layout"><section class="library" aria-label="素材一覧"><div class="toolbar"><input id="search" class="search" type="search" placeholder="素材を探す（例：瞬き、思い出す、虹色）" aria-label="素材を検索"><button class="filter active" data-filter="all">すべて</button><button class="filter" data-filter="transition">場面転換</button><button class="filter" data-filter="weather">自然・天候</button><button class="filter" data-filter="fantasy">幻想・魔法</button><button class="filter" data-filter="dramatic">ドラマ</button><button class="filter" data-filter="horror">ホラー</button><button class="filter" data-filter="combat">戦闘</button><button class="filter" data-filter="cyber">SF</button></div><nav class="collections" aria-label="テーマ別の素材"><span>テーマで探す</span><a class="feature" href="#doors-books" data-feature="doors-books">扉・本の場面転換</a><a class="feature" href="#page-turn" data-feature="page-turn">紙：透明→白</a><a class="feature" href="#page-reveal" data-feature="page-reveal">紙：白→透明</a><a class="feature" href="#new" data-feature="new">回想ほか50種</a><a class="feature" href="#recall" data-feature="recall">回想</a><a class="feature" href="#watercolor" data-feature="watercolor">虹色水彩</a><a class="feature" href="#mist" data-feature="mist">霧</a><a class="feature" href="#smoke" data-feature="smoke">煙</a><a class="feature" href="#blink" data-feature="blink">まばたき</a></nav><p class="count" id="count"></p><div class="cards" id="cards"></div><button id="loadMore" class="more" hidden>続きを表示</button></section>
 <aside class="panel"><h2 id="selectedTitle">カーテンが開く</h2><p id="selectedDescription">幕が左右に開く、物語の始まりに。</p><div class="previewbox" id="previewBox" data-backdrop="grid"><canvas id="preview" width="640" height="360" aria-label="選んだ演出のプレビュー"></canvas></div><div class="stage-cue" id="stageCue" hidden><span id="stageTiming"></span><button type="button" id="pageInverse" hidden></button><button type="button" id="stagePair" hidden></button></div><div class="previewtools"><label for="backdrop">背景</label><select id="backdrop"><option value="grid" selected>市松</option><option value="light">明るい背景</option><option value="dark">暗い背景</option></select><button type="button" id="playPreview">一時停止</button><button type="button" id="restartPreview">最初から</button></div><div class="scrub"><input type="range" id="previewFrame" min="0" max="29" value="0" step="1" aria-label="プレビューのコマ"><output id="frameLabel" for="previewFrame">1 / 30</output></div><p class="previewnote" id="previewNote">プレビューは繰り返し再生します。背景色は保存されません。</p><div class="controlrow"><div><label for="color" id="colorLabel">演出の色</label><input id="color" type="color" value="#d9a1bb"></div><div><label for="size">画像サイズ</label><select id="size"><option value="auto">1 MB以内 · 自動</option><option value="384">384 × 216 · 軽量</option><option value="576" selected>576 × 324 · 標準</option><option value="768">768 × 432 · 高画質</option></select></div></div><label for="duration">再生時間</label><select id="duration"><option value="1.5">1.5秒 · 速い</option><option value="2.5" selected>2.5秒 · 標準</option><option value="4">4秒 · ゆっくり</option></select><div id="densityBlock"><label for="density"><span id="densityLabel">粒の量・演出の強さ</span> <span id="densityValue">ふつう</span></label><input id="density" type="range" min="1" max="3" value="2" step="1"></div><div class="hint" id="materialHint">素材ごとに色と強さを変えられます。背景は透過PNGです。</div><button id="downloadOne" class="primary">この素材をAPNGで保存</button><div class="selection" id="selection">選択済み 0点</div><button id="downloadZip" class="secondary" disabled>選択した素材をZIPで保存</button><button id="clearSelection" class="secondary" style="margin-top:5px">選択を解除</button><div id="status" class="status" role="status" aria-live="polite">一覧のカードを押すとプレビューが変わります。右上の□で複数選択できます。</div></aside></div>
 <section class="help"><article><strong>① 場面転換</strong>一度だけ再生する素材です。シーン変更時のカットインや前景の演出に。</article><article><strong>② 重ねる演出</strong>雨・雪・光などはループします。スクリーンパネルやマーカーパネルに重ねて使えます。</article><article><strong>③ 読み込み前に確認</strong>APNGはココフォリア対応形式です。各画像には容量制限があるため、重い場合は、画像サイズの「1 MB以内 · 自動」で時間を変えずに小さくできます。<a href="https://docs.ccfolia.com/" target="_blank" rel="noopener">公式ヘルプ</a></article></section><p class="foot">非公式の素材生成ツールです。画像は端末内で生成し、素材の内容は外部へ送信しません。ZIP一括保存はブラウザのメモリを使用します。</p>
@@ -275,7 +275,7 @@ const directedCuts=[
   ['fx_eyelids_5','lid','閉じたまぶたが開ききると、背景だけが見えます。']
 ];
 for(const [id,cutMode,desc,color] of directedCuts){const p=presets.find(item=>item.id===id);Object.assign(p,{cutMode,desc});if(color)p.color=color}
-function effectFps(p){return p.matte?.kind==='page'?24:12}
+function effectFps(p){return p.matte?.kind==='page'||p.id==='fx_eyelids_0'||p.id==='mist_ground'?24:12}
 function onePlay550(p){return p.category==='transition'||!!p.once}
 const $=id=>document.getElementById(id), byId=Object.fromEntries(presets.map(p=>[p.id,p]));
 const state={active:'curtain',filter:'all',chosen:new Set(),visible:new Set(),busy:false};
@@ -1316,7 +1316,186 @@ function matteSampleTime(m,t,frameCount){
   if(frameCount>0){const i=Math.max(0,Math.min(frameCount-1,Math.round(t*frameCount)));return (frameCount-1-i)/frameCount}
   return 1-clamp(t)
 }
+// Scoped to one proof pair. Existing presets and the published page stay intact.
+// Coordinates, length and height are measured in page widths.
+const proofS=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))};
+function proofTravel(t){
+ const x=clamp((t-.010)/.949);
+ // Shape-preserving cubic Hermite: spend more time on the rolling leaf instead of the flat end.
+ const xs=[0,.135,.305,.54,.71,.865,1],ys=[0,.088,.233,.407,.554,.744,1];
+ const d=[0,.724,.746,.797,1.04,1.49,0];
+ let i=0;while(i<5&&xs[i+1]<x)++i;
+ const l=xs[i+1]-xs[i],s=(x-xs[i])/l,k=1-s;
+ return ys[i]*k*k*(1+2*s)+ys[i+1]*s*s*(3-2*s)+l*s*k*(d[i]*k-d[i+1]*s)
+}
+function proofRow(v,h,u){
+ // The far edge beds down first; the near corner settles last. Time reversal
+ // therefore also starts at a corner, never as a full-height grey stripe.
+ const settle=proofS((u-.54)/.285)*(1-proofS((v-.06)/.88));
+ u+= (1-u)*settle;
+ const s=u>=1?0:Math.sin(Math.PI*u),skew=.72*s**.83*(1-u)**1.18;
+ const bow=.108*s*(1-u)**.72;
+ const hinge=1-u-.093*u*(1-u)+skew*(1-v)-bow*4*v*(1-v);
+ const slope=(-skew-4*bow*(1-2*v))/h,nx=1/Math.hypot(1,slope),ny=-slope*nx;
+ const extent=Math.max(0,(1-hinge)*nx);
+ const radius=.120*s**.86*(.61+.39*ease((u-.115)/.46))*(1.16-.44*v+.040*Math.sin(Math.PI*v));
+ const theta=2.13+.87*ease(u)+s*(.12*v-.09);
+ const curve=Math.min(extent,radius*theta),a=radius?curve/radius:(u>=1?Math.PI:0),tail=Math.max(0,extent-curve);
+ const tailAngle=(Math.PI+.21*s-a)*ease(clamp(tail/.53));
+ return {v,h,u,s,hinge,nx,ny,extent,radius,curve,a,tail,tailAngle}
+}
+function proofPoint(r,l){
+ const p=leafPoint(r,l),v=r.v,e=r.extent;
+ if(!e)return p;
+ // The turned corner has a flexible tip. The edge bows up through the sheet,
+ // most at the free corner, and settles as the paper loses height.
+ const f=clamp(l/e),corner=v*v*(.3+.7*v),twist=.061*r.s*Math.min(1,e/.25)*f*f*corner;
+ p.z+=twist;p.x-=twist*(.32+.22*r.s);p.y-=twist*(.76+.17*r.s);
+ return p;
+}
+function proofShadeMap(buf,w,h,lift,ink){
+ const sw=Math.ceil(w/4),sh=Math.ceil(h/4),n=sw*sh,A=new Float32Array(n),B=new Float32Array(n);
+ if(!ink)return {a:A,sw,sh};
+ const dx=.020*w*lift/4,dy=.022*w*lift/4;
+ for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+   let sx=Math.min(buf.W-1,8*x+4),sy=Math.min(buf.H-1,8*y+4),i=sy*buf.W+sx;
+   // Only raised material casts an offset shadow. Flat white never gains a rim.
+   let op=(buf.coat[i]>>>8)/255,z=Math.max(0,buf.z[i]);if(!op||z<.0001)continue;
+   const zf=clamp(z/.14),xx=x-dx*(.22+.78*zf),yy=y+dy*(.22+.78*zf),ix=Math.floor(xx),iy=Math.floor(yy);
+   const fx=xx-ix,fy=yy-iy,v=op*ease(clamp(z/.10))*Math.min(1,lift*2.8)*(.76+.24*zf);
+   for(let j=0;j<2;j++)for(let k=0;k<2;k++){const u=ix+k,q=iy+j;if(u>=0&&q>=0&&u<sw&&q<sh)A[q*sw+u]+=v*(j?fy:1-fy)*(k?fx:1-fx)}
+ }
+ const sig=.66+.94*lift,kr=Math.ceil(3*sig),ker=new Float32Array(2*kr+1);let total=0;
+ for(let k=-kr;k<=kr;k++){total+=ker[k+kr]=Math.exp(-.5*k*k/(sig*sig))}
+ for(let i=0;i<ker.length;i++)ker[i]/=total;
+ for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){let v=0;for(let k=-kr;k<=kr;k++)v+=ker[k+kr]*Math.min(1,A[y*sw+Math.min(sw-1,Math.max(0,x+k))]);B[y*sw+x]=v}
+ for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){let v=0;for(let k=-kr;k<=kr;k++)v+=ker[k+kr]*B[Math.min(sh-1,Math.max(0,y+k))*sw+x];A[y*sw+x]=v*ink*.60}
+ return {a:A,sw,sh}
+}
+function proofPaper(g,w,h,u,level){
+ if(u<=0)return;if(u>=1){g.fillStyle='#fff';g.fillRect(0,0,w,h);return}
+ const buf=leafBuffer(w,h),{W,H,coat,z}=buf,ratio=h/w,lift=Math.sin(Math.PI*u),ink=(level<=1?0:level>=3?76:53)*Math.min(1,lift*4);
+ z.fill(-1);const M=52,arcN=26,tailN=15,grid=[];
+ for(let j=0;j<H;j++){
+   const rr=proofRow((j+.5)/H,ratio,u),h0=rr.hinge*W,rad=rr.radius*W,span=clamp(rr.extent/(rr.radius*2.35+.0001));
+   const start=Math.max(0,Math.min(W,Math.ceil(h0-.5))),foot=h0+rad*.77,blur=rad*(.77+.42*span)+1;
+   const stop=Math.max(start,Math.min(W,Math.ceil(foot+blur))),row=j*W;
+   coat.fill(0,row,row+start);coat.fill(65280,row+start,row+W);
+   if(ink&&span)for(let i=start;i<stop;i++){const d=clamp((i+.5-foot)/blur);coat[row+i]=65280|Math.round(ink*.68*span*Math.min(1,rr.s*3.75)*leafShadow[(d*255+.5)|0])}
+ }
+ for(let j=0;j<=M;j++){
+   const v=j/M,rr=proofRow(v,ratio,u),verts=[[Math.min(1,rr.hinge)*W-2,v*H,0,0,0]];
+   for(let i=0;i<=arcN+tailN;i++){
+     const l=i<=arcN?rr.curve*i/arcN:rr.curve+rr.tail*(i-arcN)/tailN,pt=proofPoint(rr,l),ang=pt.ang;
+     const alpha=255*ease((ang-.57)/.38),back=Math.max(0,-Math.cos(ang)),r=l/Math.max(.00001,rr.extent);
+     const round=.66*Math.exp(-(((ang-1.63)/.69)**2));
+     const face=.17+.24*(1-back)+.14*Math.min(1,pt.z/.18)+.13*back*(1-v)-.12*r*r*back;
+     const glint=.14*Math.exp(-(((ang-2.29)/.23)**2))+.10*r**5;
+     const shade=ink*Math.min(1,rr.s*3.75)*Math.max(0,face+round-glint);
+     verts.push([pt.x*W,pt.y*W,pt.z,alpha,shade*alpha/255])
+   }
+   if(j){const prev=grid[j-1];for(let i=0;i<verts.length-1;i++){leafTriangle(buf,prev[i],prev[i+1],verts[i+1]);leafTriangle(buf,prev[i],verts[i+1],verts[i])}}grid.push(verts)
+ }
+ const s=matteSurface(g,w,h),words=s.words,{a:shadow,sw,sh}=proofShadeMap(buf,w,h,lift,ink);
+ for(let y=0;y<h;y++){const j=2*y*W,cy=Math.max(0,Math.min(sh-1,(y+.5)/4-.5)),sy=Math.floor(cy),sy1=Math.min(sh-1,sy+1),fy=cy-sy;
+   for(let x=0;x<w;x++){const out=y*w+x,ix=j+2*x,A=coat[ix],b=coat[ix+1],c=coat[ix+W],d=coat[ix+W+1];
+     if(A===65280&&b===A&&c===A&&d===A){words[out]=0xffffffff;continue}
+     const sum=(A>>>8)+(b>>>8)+(c>>>8)+(d>>>8),pa=(sum+2)>>2;
+     const tone=sum?255-Math.min(255,Math.round(255*((A&255)+(b&255)+(c&255)+(d&255))/sum)):0;
+     if(pa===255){words[out]=(255<<24)|(tone*0x010101);continue}
+     const cx=Math.max(0,Math.min(sw-1,(x+.5)/4-.5)),sx=Math.floor(cx),sx1=Math.min(sw-1,sx+1),fx=cx-sx;
+     const ca=lerp(lerp(shadow[sy*sw+sx],shadow[sy*sw+sx1],fx),lerp(shadow[sy1*sw+sx],shadow[sy1*sw+sx1],fx),fy)*(1-pa/255);
+     const aa=Math.round(pa+ca);if(!aa){words[out]=0;continue}
+     const gray=Math.round((tone*pa+32*ca)/(pa+ca));words[out]=(aa<<24)|(gray*0x010101)
+   }
+ }
+ g.putImageData(s.im,0,0)
+}
+function proofLid(g,t,w,h,c){
+ const k=t<=.423?proofS((t-.088)/.335):t<.492?1:1-proofS((t-.492)/.337);
+ if(k<=.000001)return;
+ if(k>=.999999){g.fillStyle=c;g.fillRect(0,0,w,h);return}
+ const s=matteSurface(g,w,h),words=s.words,col=parseInt(c.slice(1),16),rgb=(col>>16)|((col>>8&255)<<8)|((col&255)<<16);
+ const wave=Math.sin(k*Math.PI),feather=Math.max(1.3,h*(.013-.007*k));
+ for(let x=0;x<w;x++){
+   const u=(2*x+1)/w-1,bow=1-u*u,seam=.569+.070*bow+.006*u;
+   // Meet at the corners before the centre. Even the last narrow opening
+   // belongs to the underlying scene and never becomes a screen-wide hairline.
+   const taper=.158*proofS((k-.23)/.70)*(1-bow)*(1.56-.56*(1-bow));
+   const top=lerp(-.036-.049*bow,seam+.017,k)-.045*bow*wave+.57*taper;
+   const bottom=lerp(1.032+.022*bow,seam-.017,k)+.019*bow*wave-.43*taper;
+   for(let y=0;y<h;y++){const gap=Math.min(y+.5-top*h,bottom*h-y-.5),a=Math.round(255*ease(.5-gap/feather));words[y*w+x]=a?((a<<24)|rgb):0}
+ }
+ g.putImageData(s.im,0,0)
+}
+// Thin, ground-hugging vapour. Fixed bank heights leave the centre readable.
+// Three staggered advections per layer: the reset happens at zero contribution and zero slope.
+const proofFogCache=new Map();
+function proofHash(i,j,seed){let v=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(seed+91,69069);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295}
+function proofNoise(x,y,s){let i=Math.floor(x),j=Math.floor(y),u=ease(x-i),v=ease(y-j);return lerp(lerp(proofHash(i,j,s),proofHash(i+1,j,s),u),lerp(proofHash(i,j+1,s),proofHash(i+1,j+1,s),u),v)}
+function proofFogFields(w,h){
+ const key=w+'x'+h;let data=proofFogCache.get(key);if(data)return data;
+ const S=2,sw=Math.ceil(w/S),sh=Math.ceil(h/S),pad=Math.ceil(sw*.26)+3,W=sw+2*pad+3,H=sh+10,band=Math.floor(sh*.49);
+ const f=[];
+ for(let layer=0;layer<2;layer++)for(let l=0;l<3;l++){
+   const stamp=new Float32Array(W*H),p=l*1.83+layer*.9,seed=26+layer*31+l*7;
+   for(let X=0;X<W;X++){
+     const x=(X-pad+.5)/sw,wide=proofNoise(x*3.3,1.1,seed);
+     const mid=(layer?.884:.787)+.038*Math.sin(x*7.7+p)+.023*Math.sin(x*16.2-p*.8)+.048*(wide-.5);
+     const width=(layer?.076:.048)*(.74+.68*wide);
+     for(let Y=band;Y<H;Y++){
+       const y=(Y-4+.5)/sh,large=proofNoise(x*6.4,y*9.4,seed+1);
+       const warp=proofNoise(x*10+1.9*large,y*18,seed+2),grit=proofNoise(x*22+warp*1.9,y*35+large,seed+3);
+       const yc=mid+.045*(large-.48)+.024*(warp-.5);
+       const dist=(y-yc)/width,rib=(y-yc+.068+.024*(warp-.5))/(width*.36);
+       const oc=.45+.53*large+.44*(warp-.48)+.22*(grit-.5);
+       const thread=(y-yc+.005-.033*Math.sin(x*13.6+5.9*warp+p)-.015*(grit-.5))/(width*.20+.003);
+       const edge=.88*Math.exp(-.5*dist*dist),wisps=.40*Math.exp(-.5*rib*rib)*(.3+large)+.27*Math.exp(-.5*thread*thread)*(.37+.68*warp);
+       stamp[Y*W+X]=Math.max(0,Math.min(1,(edge+wisps)*oc))*(.77+.31*wide);
+     }
+   }
+   f.push(stamp);
+ }
+ data={sw,sh,W,H,pad,f,band};if(proofFogCache.size>3)proofFogCache.clear();proofFogCache.set(key,data);return data
+}
+function proofFog(g,t,w,h,c,d){
+ const {sw,sh,W,pad,f,band}=proofFogFields(w,h),phase=t-Math.floor(t),low=new Float32Array(sw*sh);
+ const tx=[],ty=[],weights=[];
+ for(let i=0;i<6;i++){
+   const layer=i>2?1:0,life=(phase+(i%3)/3+layer*.17)%1;
+   tx[i]=pad-(life-.5)*sw*(layer?.20:.125);
+   ty[i]=4+1.38*Math.sin(TAU*life+.8*i)+1.04*Math.sin(TAU*phase+i);
+   weights[i]=Math.sin(Math.PI*life)**2*(2/3)*(layer?.291:.183);
+ }
+ for(let y=Math.max(0,band-6);y<sh;y++)for(let x=0;x<sw;x++){
+   let val=0;
+   for(let i=0;i<6;i++){
+     const xx=x+tx[i],yy=y+ty[i],ix=Math.floor(xx),iy=Math.floor(yy),xe=xx-ix,ye=yy-iy,k=iy*W+ix,z=f[i];
+     val+=weights[i]*lerp(lerp(z[k],z[k+1],xe),lerp(z[k+W],z[k+W+1],xe),ye)
+   }
+   low[y*sw+x]=val
+ }
+ const s=matteSurface(g,w,h),pix=s.words,col=parseInt(c.slice(1),16),rgb=(col>>16)|((col>>8&255)<<8)|((col&255)<<16),size=d===1?.72:d===3?1.17:1;
+ for(let y=0;y<h;y++){
+   const yy=Math.max(0,Math.min(sh-1,(y+.5)/2-.5)),iy=Math.floor(yy),j0=iy*sw,j1=Math.min(sh-1,iy+1)*sw,fy=yy-iy;
+   for(let x=0;x<w;x++){
+     const xx=Math.max(0,Math.min(sw-1,(x+.5)/2-.5)),i=Math.floor(xx),k=Math.min(sw-1,i+1),fx=xx-i;
+     const a=Math.round(255*size*lerp(lerp(low[j0+i],low[j0+k],fx),lerp(low[j1+i],low[j1+k],fx),fy));
+     pix[y*w+x]=a?((a<<24)|rgb):0;
+   }
+ }
+ g.putImageData(s.im,0,0)
+}
+
 function drawEffect(ctx,p,t,w,h,color,density=2,frameCount=0){
+  if(['stage_tale_forward','page_reveal_to_right','fx_eyelids_0','mist_ground'].includes(p.id)){
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
+    if(p.matte){proofPaper(ctx,w,h,proofTravel(matteSampleTime(p.matte,t,frameCount)),density)}
+    else if(p.id==='fx_eyelids_0')proofLid(ctx,t,w,h,color);
+    else proofFog(ctx,t,w,h,color,density);
+    ctx.restore();return
+  }
+
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.lineWidth=1;ctx.lineCap='butt';ctx.lineJoin='miter';ctx.clearRect(0,0,w,h);ctx.beginPath();if(p.matte){drawMatte(ctx,p,matteSampleTime(p.matte,t,frameCount),w,h,density);return}if(p.cutMode){drawDirectedCut(ctx,p,t,w,h,color);return}if(p.series){drawEdition550(ctx,p,t,w,h,color,density);return}const cx=w/2,cy=h/2,m=Math.min(w,h),n=Math.round(16*density),peak=Math.sin(Math.PI*clamp(t));
   switch(p.id){
   case 'curtain':{drapedCurtain550(ctx,t,w,h,color);break}
@@ -1442,7 +1621,18 @@ async function makeApng(p,opts,onProgress=()=>{}){
     if(size<=64)throw Error('設定した容量に収まりませんでした');
     size=Math.max(64,Math.min(size-16,Math.floor(size*Math.sqrt(budget/result.size)*.95/16)*16))}
 }
-async function encodeApng550(p,opts,onProgress){const width=opts.size,height=Math.round(width*9/16),fps=effectFps(p),frames=Math.round(opts.duration*fps),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d',{willReadFrequently:false});let parts=[new Uint8Array([137,80,78,71,13,10,26,10])],seq=0,header=null;const packets=[];for(let i=0;i<frames;i++){drawEffect(ctx,p,i/frames,width,height,opts.color,opts.density,frames);let png=await toPng(canvas);if(!header)header=png.header;packets.push(png.data);if(i%4===0)onProgress(i+1,frames);await new Promise(resolve=>setTimeout(resolve,0))}parts.push(chunk('IHDR',header),chunk('acTL',concat([u32(frames),u32(onePlay550(p)?1:0)])));for(let i=0;i<frames;i++){let control=concat([u32(seq++),u32(width),u32(height),u32(0),u32(0),new Uint8Array([0,1,0,fps,0,0])]);parts.push(chunk('fcTL',control));parts.push(i===0?chunk('IDAT',packets[i]):chunk('fdAT',concat([u32(seq++),packets[i]])))}parts.push(chunk('IEND',new Uint8Array()));return new Blob(parts,{type:'image/png'})}
+async function fogIndexed(p,opts,onProgress){
+ const w=opts.size,h=Math.round(w*9/16),fps=24,n=Math.round(opts.duration*fps),c=document.createElement('canvas');
+ c.width=w;c.height=h;const g=c.getContext('2d'),palette=new Uint8Array(768),seen=new Int32Array(256).fill(-1),packets=[];
+ for(let i=0;i<n;i++){
+  drawEffect(g,p,i/n,w,h,opts.color,opts.density,n);const d=g.getImageData(0,0,w,h).data,raw=new Uint8Array((w+1)*h);
+  for(let y=0,k=0;y<h;y++){let at=y*(w+1),prev=0;raw[at++]=1;for(let x=0;x<w;x++,k+=4){const a=d[k+3],rgb=d[k]*65536+d[k+1]*256+d[k+2];if(seen[a]!==rgb){if(seen[a]!==-1)return null;seen[a]=rgb;palette.set(d.subarray(k,k+3),3*a)}raw[at++]=(a-prev)&255;prev=a}}
+  packets.push(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()));onProgress(i+1,n);await new Promise(r=>setTimeout(r,0))
+ }
+ const parts=[new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',concat([u32(w),u32(h),new Uint8Array([8,3,0,0,0])])),chunk('PLTE',palette),chunk('tRNS',Uint8Array.from({length:256},(_,i)=>i)),chunk('acTL',concat([u32(n),u32(0)]))];let seq=0;
+ packets.forEach((data,i)=>{parts.push(chunk('fcTL',concat([u32(seq++),u32(w),u32(h),u32(0),u32(0),new Uint8Array([0,1,0,fps,0,0])])),i?chunk('fdAT',concat([u32(seq++),data])):chunk('IDAT',data))});parts.push(chunk('IEND',new Uint8Array()));return new Blob(parts,{type:'image/png'})
+}
+async function encodeApng550(p,opts,onProgress){if(p.id==='mist_ground'&&typeof CompressionStream==='function'){const compact=await fogIndexed(p,opts,onProgress);if(compact)return compact}const width=opts.size,height=Math.round(width*9/16),fps=effectFps(p),frames=Math.round(opts.duration*fps),canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d',{willReadFrequently:false});let parts=[new Uint8Array([137,80,78,71,13,10,26,10])],seq=0,header=null;const packets=[];for(let i=0;i<frames;i++){drawEffect(ctx,p,i/frames,width,height,opts.color,opts.density,frames);let png=await toPng(canvas);if(!header)header=png.header;packets.push(png.data);if(i%4===0)onProgress(i+1,frames);await new Promise(resolve=>setTimeout(resolve,0))}parts.push(chunk('IHDR',header),chunk('acTL',concat([u32(frames),u32(onePlay550(p)?1:0)])));for(let i=0;i<frames;i++){let control=concat([u32(seq++),u32(width),u32(height),u32(0),u32(0),new Uint8Array([0,1,0,fps,0,0])]);parts.push(chunk('fcTL',control));parts.push(i===0?chunk('IDAT',packets[i]):chunk('fdAT',concat([u32(seq++),packets[i]])))}parts.push(chunk('IEND',new Uint8Array()));return new Blob(parts,{type:'image/png'})}
 function options(p){return{size:$('size').value==='auto'?'auto':Number($('size').value),duration:Number($('duration').value),density:p.matte?.kind==='page'?pageShade:p.matte?2:regularDensity,color:p.matte?p.color:p.id===state.active?$('color').value:p.color}}
 function save(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 async function sizeFor550(blob){const v=new DataView(await blob.slice(16,24).arrayBuffer());return [v.getUint32(0),v.getUint32(4)]}

@@ -105,12 +105,15 @@ function effect(g,W,H,s,t){
  g.restore()
 }
 const effects={
- enter:{fade:'◐ フェードイン',left:'◧ 左から',right:'◨ 右から',top:'⬒ 上から',bottom:'⬓ 下から',pop:'✧ ポップ',zoom:'◎ 拡大',spin:'⟳ 回転'},
- loop:{float:'∿ ふわふわ',bounce:'◡ バウンド',shake:'≈ 揺れ',blink:'✦ 点滅',pulse:'♡ パルス',spin:'⟳ 回転'},
- exit:{fade:'◑ フェードアウト',left:'◧ 左へ',right:'◨ 右へ',top:'⬒ 上へ',bottom:'⬓ 下へ',zoom:'⊙ 縮小'}
+ enter:{fade:'◐ フェードイン',left:'◧ 左から',right:'◨ 右から',top:'⬒ 上から',bottom:'⬓ 下から',pop:'✧ ポップ',zoom:'◎ 拡大',spin:'⟳ 回転',
+ wipe:'ワイプ（左から）',split:'分割（中央から）',iris:'円形に開く',blinds:'ブラインド',rise:'浮かび上がる',drop:'弾んで着地'},
+ loop:{float:'∿ ふわふわ',bounce:'◡ バウンド',shake:'≈ 揺れ',blink:'✦ 点滅',pulse:'♡ パルス',spin:'⟳ 回転',
+ light:'明るく光る',shadow:'暗く沈む',nudge:'横に震える',flip:'横に一回転'},
+ exit:{fade:'◑ フェードアウト',left:'◧ 左へ',right:'◨ 右へ',top:'⬒ 上へ',bottom:'⬓ 下へ',zoom:'⊙ 縮小',wipe:'ワイプ（右へ）',split:'分割（中央へ）',iris:'円形に閉じる',blinds:'ブラインド',rise:'浮かんで消える',whirl:'回転して縮小'}
 };
 function pose(l,W,H,t,still,length){
  const M=Math.min(W,H),im=l.im,k=M*l.size/100/Math.max(im.width,im.height);
+ let mask=null,light=0;
  let x=l.x*W,y=l.y*H,w=k*im.width,h=k*im.height,r=l.angle*Math.PI/180,a=1;
  if(!still){
   const time=t*length-l.delay,span=length-l.delay,d=Math.min(l.duration,span*.42);
@@ -120,6 +123,16 @@ function pose(l,W,H,t,still,length){
   else if(time<start||time>end){
    const incoming=time<start,f=incoming?l.enter:l.exit;
    const p=Math.max(0,Math.min(1,(incoming?time:span-time)/d)),q=(1-p)**3;
+   if(['wipe','split','iris','blinds'].includes(f)){
+    if(!p)a=0;
+    mask={kind:f,v:smooth(p),incoming};
+   }
+   if(f==='rise'){a=smooth(p);y+=(incoming?1:-1)*M*.19*(1-smooth(p))}
+   if(f==='whirl'){r+=tau*(1-p)**2;w*=smooth(p);h*=smooth(p)}
+   if(f==='drop'){
+    const lift=p<.56?1-(p/.56)**2:p<.84?.21*Math.sin(Math.PI*(p-.56)/.28):.045*Math.sin(Math.PI*(p-.84)/.16);
+    y-=M*.46*lift;a=smooth(p*3);
+   }
    if(f==='fade')a=p;
    if(f==='left')x-=q*(x+w+h);
    if(f==='right')x+=q*(W-x+w+h);
@@ -134,6 +147,10 @@ function pose(l,W,H,t,still,length){
    const u=(time-start)/(end-start),cycles=Math.max(1,Math.round((end-start)/(l.duration*2.5)));
    const phase=2*Math.PI*(l.repeat?u*cycles:Math.min(1,u*cycles)),s=Math.sin(phase);
    switch(l.loop){
+    case 'light':light=.36*(1-Math.cos(phase));break;
+    case 'shadow':light=-.36*(1-Math.cos(phase));break;
+    case 'nudge':x+=M*.035*Math.sin(phase*3)*(.5-.5*Math.cos(phase));break;
+    case 'flip':w*=Math.cos(phase);break;
     case 'float':y-=M*.044*s;break;
     case 'bounce':y-=M*.085*Math.abs(Math.sin(phase/2));break;
     case 'shake':r+=.21*s;break;
@@ -143,7 +160,7 @@ function pose(l,W,H,t,still,length){
    }
   }
  }
- return {x,y,w,h,r,a};
+ return {x,y,w,h,r,a,mask,light};
 }
 const encoder=new TextEncoder();const u32=n=>new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]);
 function concat(parts){let len=parts.reduce((s,p)=>s+p.length,0),out=new Uint8Array(len),off=0;for(let p of parts){out.set(p,off);off+=p.length}return out}
@@ -151,10 +168,36 @@ let crcTable=null;function crc32(bytes){if(!crcTable){crcTable=Array.from({lengt
 function chunk(type,payload){let name=encoder.encode(type),body=concat([name,payload]);return concat([u32(payload.length),body,u32(crc32(body))])}
 function parsePng(bytes){let header=null,idat=[];for(let i=8;i+12<=bytes.length;){let len=new DataView(bytes.buffer,bytes.byteOffset+i,4).getUint32(0),type=String.fromCharCode(...bytes.subarray(i+4,i+8));if(i+12+len>bytes.length)throw Error('PNGフレームの読み込みに失敗しました');let data=bytes.subarray(i+8,i+8+len);if(type==='IHDR')header=data;if(type==='IDAT')idat.push(data);i+=12+len;if(type==='IEND')break}if(!header||!idat.length)throw Error('PNGフレームが不正です');return{header,data:concat(idat)}}
 function toPng(canvas){return new Promise((resolve,reject)=>canvas.toBlob(async blob=>{try{if(!blob)throw Error('画像の生成に失敗しました');resolve(parsePng(new Uint8Array(await blob.arrayBuffer())))}catch(e){reject(e)}},'image/png'))}
+const shadeLayer=document.createElement('canvas');
+function paintLayer(g,im,p,fade=1){
+ if(p.a*fade<=0||Math.abs(p.w)<.001||p.h<=0)return;
+ const w=Math.abs(p.w),h=p.h;
+ g.save();g.globalAlpha=p.a*fade;g.translate(p.x,p.y);g.rotate(p.r);
+ if(p.w<0)g.scale(-1,1);
+ g.translate(-w/2,-h/2);
+ if(p.mask){
+  const {kind,v,incoming}=p.mask;
+  g.beginPath();
+  if(kind==='wipe')g.rect(incoming?0:w*(1-v),0,w*v,h);
+  if(kind==='split')g.rect(w*(1-v)/2,0,w*v,h);
+  if(kind==='iris')g.arc(w/2,h/2,Math.hypot(w,h)*v/2,0,tau);
+  if(kind==='blinds')for(let i=0;i<6;i++)g.rect(0,h*(i+(1-v)/2)/6,w,h*v/6);
+  g.clip();
+ }
+ if(Math.abs(p.light)>.0001){
+  const cw=Math.ceil(w),ch=Math.ceil(h);
+  if(shadeLayer.width!==cw||shadeLayer.height!==ch){shadeLayer.width=cw;shadeLayer.height=ch}
+  const ctx=shadeLayer.getContext('2d');
+  ctx.clearRect(0,0,cw,ch);ctx.drawImage(im,0,0,cw,ch);
+  ctx.save();ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=Math.abs(p.light);
+  ctx.fillStyle=p.light>0?'white':'black';ctx.fillRect(0,0,cw,ch);ctx.restore();
+  im=shadeLayer;
+ }
+ g.drawImage(im,0,0,w,h);g.restore();
+}
 function renderBoard(g,W,H,s,layers,t,layout=false){
  g.clearRect(0,0,W,H);const fade=!layout&&s.ending==='clear'?1-smooth((t-.75)*4):1;
- for(const l of layers){const p=pose(l,W,H,t,layout,s.seconds);if(p.a*fade<=0||p.w<=0||p.h<=0)continue;
- g.save();g.globalAlpha=p.a*fade;g.translate(p.x,p.y);g.rotate(p.r);g.drawImage(l.im,-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+ for(const l of layers){const p=pose(l,W,H,t,layout,s.seconds);paintLayer(g,l.im,p,fade);}
  if(!layout)effect(g,W,H,{...s,opacity:s.opacity*fade},t);
 }
 const sample=(i,n,s)=>i/(s.ending==='loop'?n:n-1);
